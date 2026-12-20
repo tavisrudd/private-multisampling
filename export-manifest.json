@@ -1,5 +1,5 @@
 {
-  "content_sha256": "a1760a7cd7b025147ec1b06ccd55056b473785b689681df0393d6117d7663d14",
+  "content_sha256": "704b97ec1aef2b38d996cba318362a2ceb79a20ef74e11f59606ab4da978e58e",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "863e7ee7acf5811b6ae19d7fd0ba5f99d0f79d38ec37cd0632dea121bc3dab74",
+      "sha256": "062a1b5fa5334554e444774c52594fd6b1a8c4cefc2e689fe253615a57851377",
       "source_blob": null
     },
     {
@@ -191,13 +191,13 @@
       "source_blob": "77f8b68ec7ec321e8051d923e36df55859061df7"
     },
     {
-      "bytes": 229320,
+      "bytes": 229527,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "2ad40fa73d9b1c33e24a84a9490655a15f6cff388b3b34a5bf444b767264d268",
-      "source_blob": "191b76020d0bb8015644707bd1bd800ed8220edd"
+      "sha256": "46a46a2c8905a96251e4b16478f1aa5d5718f366313d0f2393d724450a1ad0ff",
+      "source_blob": "5613461a6b1990e9f114b50a27407a2473a7284c"
     },
     {
       "bytes": 301402,
@@ -272,22 +272,22 @@
       "source_blob": "8339af6039e8744e37e8f320fc5b052358585f3f"
     },
     {
-      "bytes": 729332,
+      "bytes": 729331,
       "mode": "100644",
       "path": "visual_proof/simulation.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "cc5bae65aa4f13454039ccc9d5b514a3ee63ecc3d7d99444091c53188036e84d",
-      "source_blob": "a951c3cb98f90cb77a5380c3653777d11c2435a9"
+      "sha256": "fa5a4221102a0010e931e45e42d337e964d411fb0e2344e5a5fef0fef386eeed",
+      "source_blob": "f81d0ae8bd7476ccfc9e8cbe24d736be2948f29f"
     },
     {
-      "bytes": 13126,
+      "bytes": 13170,
       "mode": "100644",
       "path": "visual_proof/simulation.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "1448d18d0a62d1ed2fbcce775655455bbd1365505bfd01e339335534b388c0be",
-      "source_blob": "0d0ae5e88521a7362be7ef345aa616df9be1a6ce"
+      "sha256": "8f02a0a2a5bdcb74933c2d8e2c7b0e52a186ea26a67259d499981a649ddc7ecb",
+      "source_blob": "e867cc81a3f1d202613f1c2a540acabc3eba1106"
     }
   ],
   "github": "tavisrudd/private-multisampling",
