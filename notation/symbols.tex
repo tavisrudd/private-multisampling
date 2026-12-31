@@ -1,0 +1,1106 @@
+% Scoped notation definitions for Private Simulation of Product Laws.
+
+% ----------------------------------------------------------------------
+% Abstract (paper-start)
+% ----------------------------------------------------------------------
+\ReaderSymbol{paper-start}{C}
+  {Sample-to-output ratio}{Real constant ($C\ge1$)}
+  {Limiting ratio $n/N\to C$ of observed sample size to released output length.}
+  {}
+  {thm:profile}
+\ReaderSymbol{paper-start}{N}
+  {Output length}{Positive integer}
+  {Number of categorical letters released by the private simulator.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{d}
+  {Simplex dimension}{Positive integer}
+  {Dimension $d=k-1$ of the probability simplex on an alphabet of $d+1$ letters.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{n}
+  {Sample size}{Positive integer}
+  {Number of independent observations from $p$ given to the simulator in the sample model.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{e^\epsilon}
+  {Privacy factor}{Real ($\ge1$)}
+  {Multiplicative bound $a=e^\epsilon$ on the ratio of release probabilities across any two inputs.}
+  {}
+  {sec:intro}
+
+% ----------------------------------------------------------------------
+% Section 1: Introduction (sec:intro)
+% ----------------------------------------------------------------------
+\ReaderUse{sec:intro}{paper-start}{C}
+\ReaderUse{sec:intro}{paper-start}{N}
+\ReaderUse{sec:intro}{paper-start}{d}
+\ReaderUse{sec:intro}{paper-start}{n}
+\ReaderUse{sec:intro}{paper-start}{e^\epsilon}
+
+\ReaderSymbol{sec:intro}{\epsilon}
+  {Privacy budget}{Nonnegative real}
+  {Log-ratio privacy parameter: release probabilities under any two inputs agree within a factor $e^\epsilon$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{k}
+  {Alphabet size}{Integer ($k=d+1\ge2$)}
+  {Number of distinct letters in the categorical alphabet.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{p}
+  {Target categorical law}{Probability vector}
+  {Distribution on $k$ letters whose $N$-fold product law $p^{\otimes N}$ the simulator approximates.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{p^{\otimes N}}
+  {Target product law}{Probability law}
+  {Joint distribution of $N$ independent draws from the categorical law $p$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{u}
+  {Simulator input}{Law or sample}
+  {Possible input to the private kernel $K_u$: either a distribution $p$ or a length-$n$ sample.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{u'}
+  {Alternative simulator input}{Law or sample}
+  {Second possible input compared with $u$ in the privacy ratio $K_u(E)\le aK_{u'}(E)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{E}
+  {Output event}{Measurable set}
+  {Any event of output strings used in the privacy inequality $K_u(E)\le aK_{u'}(E)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{K_u}
+  {Private release kernel}{Probability measure}
+  {Distribution of the simulator's output when given input $u$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{K_{u'}}
+  {Alternative release kernel}{Probability measure}
+  {Distribution of the simulator's output when given alternative input $u'$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{a}
+  {Privacy factor}{Real ($a=e^\epsilon\ge1$)}
+  {Multiplicative privacy ratio between release probabilities under any two inputs.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\ov}
+  {Overlap}{Functional}
+  {Common mass $\ov(P,Q)=\sum_y\min(P(y),Q(y))$ of two finite measures, equal to $1-\TV(P,Q)$ for probability laws.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\TV}
+  {Total variation distance}{Metric}
+  {Half the $\ell^1$ distance between two probability laws on the full release.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{P}
+  {Probability law}{Finite measure}
+  {First argument in the overlap $\ov(P,Q)$ and total variation $\TV(P,Q)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{Q}
+  {Probability law}{Finite measure}
+  {Second argument in the overlap $\ov(P,Q)$ and total variation $\TV(P,Q)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{y}
+  {Output outcome}{String or count vector}
+  {Dummy variable summing over output strings or empirical proportions.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\Bknown}
+  {Minimax known-law overlap}{Value in $[0,1]$}
+  {Supremum over $a$-private known-law kernels of the worst-case overlap with $p^{\otimes N}$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{B_{\rm sample}}
+  {Minimax sample-model overlap}{Value in $[0,1]$}
+  {Supremum over $a$-private sample kernels of the worst-case overlap with $p^{\otimes N}$ from $n$ observations.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\epsilon^*_{\rm law}}
+  {Minimum known-law budget}{Nonnegative real}
+  {Infimum privacy budget $\epsilon$ achieving worst-case TV error at most $\alpha$ when $p$ is known.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\epsilon^*_{\rm sample}}
+  {Minimum sample-model budget}{Nonnegative real}
+  {Infimum privacy budget $\epsilon$ achieving worst-case TV error at most $\alpha$ from $n$ observations.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\alpha}
+  {Error tolerance}{Real in $(0,1)$}
+  {Prescribed upper bound on worst-case total variation error.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{V}
+  {Fisher volume}{Positive constant}
+  {Surface area $V=\pi^{k/2}/\Gamma(k/2)$ of the nonnegative orthant of the radius-$2$ sphere in $\R^k$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\lambda}
+  {Rescaled privacy factor}{Positive real}
+  {Limiting ratio $a/(VN^{d/2})\to\lambda\in(0,\infty)$ governing the constant term in the budget.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\R^d}
+  {Local tangent space}{Euclidean space}
+  {Local Fisher-coordinate space $\R^d$ of the $d$-dimensional probability simplex.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\varphi}
+  {Standard normal density}{Density on $\R^d$}
+  {Limiting local density of the target multinomial output fluctuations.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{G}
+  {Observation-error kernel}{Gaussian density on $\R^d$}
+  {Centered Gaussian density of covariance $I/C$ representing sampling noise in local coordinates.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{I}
+  {Identity matrix}{$d\times d$ matrix}
+  {Identity covariance matrix on $\R^d$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{B_C}
+  {Limiting sample overlap}{Function of $\lambda$}
+  {Maximum of $H(f)=\int\min\{\varphi,G*f\}$ over $f\ge0$ with $\int f+\|f\|_\infty/\lambda\le1$.}
+  {}
+  {thm:profile}
+\ReaderSymbol{sec:intro}{f}
+  {Local density component}{Nonnegative function on $\R^d$}
+  {Unsmoothed local component of the private kernel in coordinates centered at the empirical law.}
+  {}
+  {thm:profile}
+\ReaderSymbol{sec:intro}{H}
+  {Smoothed overlap objective}{Functional}
+  {Overlap $H(f)=\int_{\R^d}\min\{\varphi,G*f\}$ between the target normal and the smoothed local density.}
+  {}
+  {thm:profile}
+\ReaderSymbol{sec:intro}{h}
+  {Local density height}{Nonnegative real}
+  {Essential supremum height of $f$, costing $h/\lambda$ in common floor mass.}
+  {}
+  {thm:profile}
+\ReaderSymbol{sec:intro}{F}
+  {Clipped-Gaussian overlap}{Function on $[0,\infty)$}
+  {Known-law local overlap $F(c)=\int\min(\varphi,c)$ at clipping height $c$.}
+  {}
+  {thm:known}
+\ReaderSymbol{sec:intro}{F^{-1}}
+  {Inverse clipped-Gaussian overlap}{Function on $(0,1)$}
+  {Inverse of the strictly increasing clipped-Gaussian overlap $F(c)=\int\min(\varphi,c)$.}
+  {}
+  {thm:known}
+\ReaderSymbol{sec:intro}{c}
+  {Clipping height}{Nonnegative real}
+  {Height level at which $\varphi$ is clipped in $F(c)=\int\min(\varphi,c)$.}
+  {}
+  {thm:known}
+\ReaderSymbol{sec:intro}{B_\infty}
+  {Limiting known-law overlap}{Function of $\lambda$}
+  {Limiting overlap $\max_{0\le x\le1}\min\{1-x,F(\lambda x)\}$ when the simulator knows $p$.}
+  {}
+  {thm:known}
+\ReaderSymbol{sec:intro}{x}
+  {Common floor mass}{Real in $[0,1]$}
+  {Total probability mass allocated to the input-independent common floor distribution.}
+  {}
+  {thm:known}
+\ReaderSymbol{sec:intro}{\lambda_\infty}
+  {Known-law critical budget scale}{Positive real}
+  {Unique scale $\lambda_\infty=F^{-1}(1-\alpha)/\alpha$ giving known-law overlap $1-\alpha$.}
+  {}
+  {thm:known}
+\ReaderSymbol{sec:intro}{\lambda_C}
+  {Sample-model critical budget scale}{Positive real}
+  {Unique scale solving $B_C(\lambda_C)=1-\alpha$ for sample ratio $C\in[1,\infty)$.}
+  {}
+  {thm:premium}
+\ReaderSymbol{sec:intro}{\Gamma}
+  {Gamma function}{Special function}
+  {Euler gamma function appearing in the Fisher volume $V=\pi^{k/2}/\Gamma(k/2)$.}
+  {}
+  {sec:intro}
+
+% ----------------------------------------------------------------------
+% Section 2: A common lower and upper bound (sec:band)
+% ----------------------------------------------------------------------
+\ReaderUse{sec:band}{sec:intro}{p}
+\ReaderUse{sec:band}{sec:intro}{y}
+\ReaderUse{sec:band}{sec:intro}{a}
+\ReaderUse{sec:band}{sec:intro}{E}
+\ReaderUse{sec:band}{sec:intro}{K_u}
+\ReaderUse{sec:band}{sec:intro}{P}
+\ReaderUse{sec:band}{sec:intro}{\ov}
+\ReaderUse{sec:band}{sec:intro}{x}
+\ReaderUse{sec:band}{sec:intro}{\Bknown}
+
+\ReaderSymbol{sec:band}{P_p^N}
+  {Multinomial output law}{Probability law}
+  {Probability of empirical output proportions $y$ under $N$ independent draws from $p$.}
+  {}
+  {sec:band}
+\ReaderSymbol{sec:band}{q}
+  {Empirical input proportions}{Probability vector}
+  {Type (empirical frequency vector) of the $n$ observed input letters.}
+  {}
+  {sec:band}
+\ReaderSymbol{sec:band}{g}
+  {Common privacy floor}{Nonnegative measure}
+  {Pointwise infimum $g(y)=\inf_u K_u(y)$ of mass $x\in[1/a,1]$ satisfying $g\le K_u\le ag$.}
+  {}
+  {lem:band}
+
+\ReaderSymbol{sec:band-three}{R}
+  {Three-draw minimax error}{Real in $(0,1)$}
+  {Worst-case total variation error $1-\Bknown(3,a)=\max\{\frac{7}{4(a+2)},\frac{17}{9(a+3)}\}$ for three binary outputs.}
+  {}
+  {sec:band-three}
+\ReaderSymbol{sec:band-three}{u}
+  {Extreme-count floor weight}{Nonnegative real}
+  {Common floor weight placed on each extreme count $y\in\{0,3\}$ in the symmetric floor $g=(u,v,v,u)$.}
+  {}
+  {sec:band-three}
+\ReaderSymbol{sec:band-three}{v}
+  {Middle-count floor weight}{Nonnegative real}
+  {Common floor weight placed on each middle count $y\in\{1,2\}$ in the symmetric floor $g=(u,v,v,u)$.}
+  {}
+  {sec:band-three}
+
+% ----------------------------------------------------------------------
+% Section 3: When the sampler knows the law (sec:known)
+% ----------------------------------------------------------------------
+\ReaderUse{sec:known}{sec:intro}{N}
+\ReaderUse{sec:known}{sec:intro}{d}
+\ReaderUse{sec:known}{sec:intro}{k}
+\ReaderUse{sec:known}{sec:intro}{p}
+\ReaderUse{sec:known}{sec:intro}{y}
+\ReaderUse{sec:known}{sec:intro}{a}
+\ReaderUse{sec:known}{sec:intro}{V}
+\ReaderUse{sec:known}{sec:intro}{\lambda}
+\ReaderUse{sec:known}{sec:intro}{\varphi}
+\ReaderUse{sec:known}{sec:intro}{F}
+\ReaderUse{sec:known}{sec:intro}{F^{-1}}
+\ReaderUse{sec:known}{sec:intro}{c}
+\ReaderUse{sec:known}{sec:intro}{x}
+\ReaderUse{sec:known}{sec:intro}{\alpha}
+\ReaderUse{sec:known}{sec:intro}{\lambda_\infty}
+\ReaderUse{sec:known}{sec:intro}{\Bknown}
+\ReaderUse{sec:known}{sec:intro}{\epsilon^*_{\rm law}}
+\ReaderUse{sec:known}{sec:intro}{\R^d}
+\ReaderUse{sec:known}{sec:intro}{\Gamma}
+\ReaderUse{sec:known}{sec:intro}{\ov}
+\ReaderUse{sec:known}{sec:band}{g}
+\ReaderUse{sec:known}{sec:band}{P_p^N}
+
+\ReaderSymbol{sec:known}{i}
+  {Alphabet index}{Integer in $\{1,\dots,k\}$}
+  {Index running over the $k$ letters of the categorical alphabet.}
+  {}
+  {lem:fisher}
+\ReaderSymbol{sec:known}{p_i}
+  {Letter probability}{Real in $[0,1]$}
+  {The $i$-th coordinate of the probability vector $p$.}
+  {}
+  {lem:fisher}
+\ReaderSymbol{sec:known}{p_k}
+  {Last letter probability}{Real in $[0,1]$}
+  {The $k$-th coordinate of $p$, eliminated in the Fisher metric determinant.}
+  {}
+  {lem:fisher}
+\ReaderSymbol{sec:known}{y_i}
+  {Empirical letter proportion}{Real in $[0,1]$}
+  {The $i$-th coordinate of the empirical output proportions $y$.}
+  {}
+  {lem:fisher}
+\ReaderSymbol{sec:known}{\rho}
+  {Fisher geodesic distance}{Metric on simplex}
+  {Geodesic distance after mapping $p$ to $2\sqrt{p}$ on the sphere of radius two.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{\pi}
+  {Jeffreys prior}{Probability measure}
+  {Normalized surface measure on the nonnegative orthant of the radius-$2$ sphere, pulled back to the simplex.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{v_d}
+  {Unit ball volume}{Positive constant}
+  {Euclidean volume of the unit ball in $\R^d$.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{m}
+  {Sample size}{Positive integer}
+  {Number of draws in the Jeffreys predictive count mixture $J_m$.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{J_m}
+  {Jeffreys predictive mixture}{Probability law}
+  {Mixture $J_m=\int P_p^m\,d\pi(p)$ of $m$-draw multinomial count laws under the Jeffreys prior.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{J_N}
+  {Output Jeffreys mixture}{Probability law}
+  {Jeffreys predictive count law $J_N=\int P_p^N\,d\pi(p)$ for $N$ output draws.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{P_p^m}
+  {Multinomial count law}{Probability law}
+  {Distribution of empirical proportions from $m$ independent draws of $p$.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{D}
+  {Fisher density factor}{Function on simplex}
+  {Product $D(p)=\prod_{i=1}^k p_i^{-1/2}$, giving the density $D(p)/V$ of $\pi$ in the first $d$ coordinates.}
+  {}
+  {lem:fisher}
+\ReaderSymbol{sec:known}{t}
+  {Ball radius / strip width}{Positive real}
+  {Small radius or boundary-strip width in the Fisher volume estimates of Lemma~\ref{lem:fisher}.}
+  {}
+  {lem:fisher}
+\ReaderSymbol{sec:known}{\chi_d}
+  {Standard Gaussian norm}{Random variable}
+  {Euclidean norm of a standard normal vector in $\R^d$.}
+  {}
+  {eq:radial-limit}
+\ReaderSymbol{sec:known}{b}
+  {Interior boundary margin}{Real ($N^{-1/4}$)}
+  {Cutoff $\min_i\sqrt{p_i}\ge b$ separating interior laws from the boundary strip.}
+  {}
+  {eq:radial-limit}
+\ReaderSymbol{sec:known}{u}
+  {Limit root-law vector}{Unit vector in $\R^k$}
+  {Subsequential limit of $\sqrt{p}$ along a sequence of interior laws.}
+  {}
+  {eq:radial-limit}
+\ReaderAlias{sec:known}{u}{u^\perp}
+\ReaderSymbol{sec:known}{Z}
+  {Standardized fluctuation vector}{Random vector in $\R^k$}
+  {Vector with coordinates $\sqrt{N}(y_i-p_i)/\sqrt{p_i}$ whose norm converges in law to $\chi_d$.}
+  {}
+  {eq:radial-limit}
+\ReaderSymbol{sec:known}{I}
+  {Identity matrix}{$k\times k$ matrix}
+  {The $k\times k$ identity matrix appearing in the covariance $I-(\sqrt{p})(\sqrt{p})^\top$ of $Z$ on $\R^k$.}
+  {}
+  {eq:radial-limit}
+\ReaderSymbol{sec:known}{M}
+  {Comparison measure}{Nonnegative measure}
+  {Nonnegative measure on output counts with mass $|M|=O(N^{d/2})$ in the average-overlap bound.}
+  {}
+  {lem:cap-average}
+\ReaderSymbol{sec:known}{r}
+  {Local Fisher cutoff radius}{Positive real}
+  {Radius $r$ in the ball $\rho(y,p)\le r/\sqrt{N}$ balancing tail mass against volume.}
+  {}
+  {lem:cap-average}
+\ReaderSymbol{sec:known}{z}
+  {Local Gaussian coordinate}{Vector in $\R^d$}
+  {Integration variable in the comparison between $F(c)$ and $c/\varphi(0)$.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{\eta}
+  {Budget margin}{Positive real}
+  {Small positive margin $\eta<\lambda_\infty$ bracketing $\epsilon^*_{\rm law}(N,\alpha)$.}
+  {}
+  {sec:known}
+\ReaderSymbol{sec:known}{C_{N,k}}
+  {Shtarkov normalization constant}{Positive real}
+  {Normalization constant in Asoodeh's normalized maximum likelihood sampler, scaling as $VN^{d/2}\varphi(0)$.}
+  {}
+  {sec:known}
+
+\ReaderSymbol{sec:known}{\beta}
+  {Boundary reserve mass}{Real in $[0,1)$}
+  {Mass $|\mathcal Q|/a=o(1)$ reserved in the floor $g$ to protect faces of the simplex.}
+  {}
+  {sec:known-faces}
+
+\ReaderSymbol{sec:known-faces}{h}
+  {Boundary net spacing}{Positive real}
+  {Separation scale $h=1/(\sqrt{N}\log N)$ of the maximal net $\mathcal Q$ covering the boundary strip.}
+  {}
+  {sec:known-faces}
+\ReaderSymbol{sec:known-faces}{q}
+  {Boundary net representative}{Probability vector}
+  {Element of the maximal $h$-separated net $\mathcal Q$ approximating a near-boundary law $p$.}
+  {}
+  {sec:known-faces}
+\ReaderAlias{sec:known-faces}{q}{q_i}
+\ReaderAlias{sec:known-faces}{q}{P_q^N}
+
+% ----------------------------------------------------------------------
+% Section 4: Learning the law from one block (sec:profile)
+% ----------------------------------------------------------------------
+\ReaderUse{sec:profile}{sec:intro}{N}
+\ReaderUse{sec:profile}{sec:intro}{n}
+\ReaderUse{sec:profile}{sec:intro}{C}
+\ReaderUse{sec:profile}{sec:intro}{d}
+\ReaderUse{sec:profile}{sec:intro}{k}
+\ReaderUse{sec:profile}{sec:intro}{p}
+\ReaderUse{sec:profile}{sec:intro}{y}
+\ReaderUse{sec:profile}{sec:intro}{a}
+\ReaderUse{sec:profile}{sec:intro}{V}
+\ReaderUse{sec:profile}{sec:intro}{\lambda}
+\ReaderUse{sec:profile}{sec:intro}{B_C}
+\ReaderUse{sec:profile}{sec:intro}{H}
+\ReaderUse{sec:profile}{sec:intro}{f}
+\ReaderUse{sec:profile}{sec:intro}{x}
+\ReaderUse{sec:profile}{sec:intro}{\varphi}
+\ReaderUse{sec:profile}{sec:intro}{G}
+\ReaderUse{sec:profile}{sec:intro}{I}
+\ReaderUse{sec:profile}{sec:band}{g}
+\ReaderUse{sec:profile}{sec:band}{q}
+\ReaderUse{sec:profile}{sec:band}{P_p^N}
+\ReaderUse{sec:profile}{sec:known}{i}
+\ReaderUse{sec:profile}{sec:known}{p_i}
+\ReaderUse{sec:profile}{sec:known}{y_i}
+\ReaderUse{sec:profile}{sec:known}{\pi}
+\ReaderUse{sec:profile}{sec:known}{D}
+\ReaderUse{sec:profile}{sec:known}{b}
+\ReaderUse{sec:profile}{sec:known}{J_N}
+
+\ReaderSymbol{sec:profile}{u}
+  {Residual output displacement}{Vector in $\R^d$}
+  {Local displacement $\sqrt{N}A_q(y-q)$ of the output relative to the observed input proportions $q$.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{w}
+  {Zero-sum tangent vector}{Vector in $\R^k$}
+  {Perturbation of a probability vector whose coordinates sum to zero.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{A_p}
+  {Local Fisher frame map}{Linear map}
+  {Orthonormal-frame coordinates of $w/\sqrt{p}$ perpendicular to $\sqrt{p}$, with $|\det A_p|=D(p)$.}
+  {}
+  {sec:profile}
+\ReaderAlias{sec:profile}{A_p}{A_q}
+\ReaderAlias{sec:profile}{A_p}{A_y}
+\ReaderAlias{sec:profile}{A_p}{A_p^{-1}}
+\ReaderAlias{sec:profile}{A_p}{A_q^{-1}}
+\ReaderSymbol{sec:profile}{e_k}
+  {Last basis vector}{Unit vector in $\R^k$}
+  {The $k$-th standard basis vector used to define the continuous reflection frame.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{b_N}
+  {Interior threshold}{Positive sequence}
+  {Vanishing threshold with $\sqrt{N}b_N\to\infty$ ensuring local multinomial-Gaussian approximation.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{z}
+  {Output displacement from true law}{Vector in $\R^d$}
+  {Local displacement $\sqrt{N}A_p(y-p)$ of the output relative to the true law $p$.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{K_q}
+  {Count kernel row}{Probability law}
+  {Output count distribution of the simulator given input proportions $q$.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{J_n}
+  {Input Jeffreys mixture}{Probability law}
+  {Prior predictive distribution $J_n=\int P_p^n\,d\pi(p)$ of the input proportions $q$.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{\nu_N}
+  {Empirical residual measure}{Finite measure on $\R^d$}
+  {Weighted distribution of residual displacements $\sqrt{N}A_q(y-q)$ under $J_n(q)(K_q(y)-g(y))$.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{\nu}
+  {Limiting residual measure}{Finite measure on $\R^d$}
+  {Vague subsequential limit of $\nu_N$, shown to have density $f$ with $0\le f\le\lambda x$.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{\psi}
+  {Compactly supported test}{Continuous function}
+  {Nonnegative continuous compactly supported test function used for vague convergence.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{D_0}
+  {Compact interior region}{Subset of simplex}
+  {Fixed compact subset of the open simplex used before exhausting the interior.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{q_i}
+  {Input letter proportion}{Real in $[0,1]$}
+  {The $i$-th coordinate of the observed empirical input proportions $q$.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{v}
+  {Observation displacement}{Vector in $\R^d$}
+  {Local discrepancy $\sqrt{N}A_q(q-p)$ (or $\sqrt{N}A_p(q-p)$) between empirical and true laws, converging to $G$.}
+  {}
+  {sec:profile}
+\ReaderSymbol{sec:profile}{m}
+  {Local component mass}{Real in $(0,1)$}
+  {Total mass $m=1-x=\int f$ assigned to the local component.}
+  {}
+  {sec:profile}
+
+\ReaderSymbol{sec:profile-face}{\eta}
+  {Subsampling slack}{Real in $(0,1/2)$}
+  {Fraction of output draws appended from the empirical law $\widehat p_M$ of $M=\lfloor(1-\eta)N\rfloor$ subsampled inputs.}
+  {}
+  {sec:profile-face}
+\ReaderSymbol{sec:profile-face}{M}
+  {Subsampled input count}{Positive integer}
+  {Number $M=\lfloor(1-\eta)N\rfloor$ of input positions selected uniformly without replacement.}
+  {}
+  {sec:profile-face}
+\ReaderSymbol{sec:profile-face}{\widehat p_M}
+  {Subsampled empirical law}{Probability vector}
+  {Empirical distribution of the $M$ selected input observations.}
+  {}
+  {sec:profile-face}
+\ReaderSymbol{sec:profile-face}{H_q}
+  {Boundary fallback law}{Probability law}
+  {Output count law produced by subsampling $M$ positions from $q$ and appending $N-M$ draws from $\widehat p_M$.}
+  {}
+  {sec:profile-face}
+\ReaderSymbol{sec:profile-face}{U}
+  {Boundary dominating measure}{Finite measure}
+  {Single measure of mass $o(N^{d/2})$ dominating $H_q$ for all near-boundary inputs $\min_i\sqrt{q_i}\le3b$.}
+  {}
+  {sec:profile-face}
+\ReaderSymbol{sec:profile-face}{l}
+  {Subsampled count vector}{Integer vector}
+  {Count vector of the $M$ selected input positions, with coordinates $l_i$ summing to $M$.}
+  {}
+  {sec:profile-face}
+\ReaderAlias{sec:profile-face}{l}{l_i}
+\ReaderSymbol{sec:profile-face}{K}
+  {Dominating bound constant}{Positive constant}
+  {Constant depending on $k,C,\eta$ in the Stirling bound on the subsampled count law.}
+  {}
+  {sec:profile-face}
+\ReaderSymbol{sec:profile-face}{j}
+  {Induction dimension}{Positive integer}
+  {Number of coordinates in the inductive bound summing $\prod(l_i+1)^{-1/2}$.}
+  {}
+  {sec:profile-face}
+\ReaderSymbol{sec:profile-face}{S}
+  {Count sum}{Nonnegative integer}
+  {Total sum of $j$ coordinates in the inductive convolution bound.}
+  {}
+  {sec:profile-face}
+
+% ----------------------------------------------------------------------
+% Section 5: One ball or infinitely many shells (sec:shells)
+% ----------------------------------------------------------------------
+\ReaderUse{sec:shells}{sec:intro}{C}
+\ReaderUse{sec:shells}{sec:intro}{\lambda}
+\ReaderUse{sec:shells}{sec:intro}{d}
+\ReaderUse{sec:shells}{sec:intro}{f}
+\ReaderUse{sec:shells}{sec:intro}{h}
+\ReaderUse{sec:shells}{sec:intro}{\varphi}
+\ReaderUse{sec:shells}{sec:intro}{G}
+\ReaderUse{sec:shells}{sec:intro}{H}
+\ReaderUse{sec:shells}{sec:intro}{B_C}
+\ReaderUse{sec:shells}{sec:intro}{\R^d}
+\ReaderUse{sec:shells}{sec:known}{v_d}
+
+\ReaderSymbol{sec:shells}{D}
+  {Deficit region}{Subset of $\R^d$}
+  {Set $D=\{z:(G*f)(z)<\varphi(z)\}$ where the smoothed density falls below the target normal.}
+  {}
+  {sec:shells}
+\ReaderSymbol{sec:shells}{z}
+  {Output point}{Vector in $\R^d$}
+  {Point in output space where $G*f$ is compared with $\varphi$.}
+  {}
+  {sec:shells}
+\ReaderSymbol{sec:shells}{u}
+  {Input point}{Vector in $\R^d$}
+  {Location in input space before Gaussian smoothing by $G$.}
+  {}
+  {sec:shells}
+\ReaderSymbol{sec:shells}{w}
+  {Marginal value function}{Function on $\R^d$}
+  {Probability $w(u)=(G*\mathbf{1}_D)(u)$ that observation noise carries mass at $u$ into the deficit set $D$.}
+  {}
+  {sec:shells}
+\ReaderSymbol{sec:shells}{t}
+  {Marginal-value threshold}{Real in $(0,1)$}
+  {Optimal threshold $t=\int wf=\int_D(G*f)$ separating occupied regions ($w>t$) from gaps ($w<t$).}
+  {}
+  {sec:shells}
+\ReaderSymbol{sec:shells}{v}
+  {Unit ray direction}{Unit vector in $\R^d$}
+  {Fixed unit vector along which $G*f$ and $w$ extend to entire functions.}
+  {}
+  {sec:shells}
+\ReaderAlias{sec:shells}{v}{v^\perp}
+\ReaderSymbol{sec:shells}{\zeta}
+  {Complex ray variable}{Complex number}
+  {Complexification of the radial coordinate in the analytic continuation $w(\zeta v)$.}
+  {}
+  {sec:shells}
+\ReaderSymbol{sec:shells}{q}
+  {Test density}{Nonnegative function on $\R^d$}
+  {Competing nonnegative bounded integrable density in the first-order optimality inequality.}
+  {}
+  {eq:shell-linear}
+\ReaderSymbol{sec:shells}{s}
+  {Convex interpolation parameter}{Real in $[0,1]$}
+  {Variational parameter in $H((1-s)f+sq)$ differentiated at $s=0$.}
+  {}
+  {eq:shell-linear}
+\ReaderSymbol{sec:shells}{S}
+  {Optimal support set}{Measurable set in $\R^d$}
+  {Set $S=\{w>t\}$ of finite volume on which the unique maximizer takes the constant height $f=h\mathbf{1}_S$.}
+  {}
+  {eq:shell-height}
+\ReaderSymbol{sec:shells}{r}
+  {Radial coordinate}{Nonnegative real}
+  {Distance $\|z\|$ from the origin along a ray $rv$.}
+  {}
+  {sec:shells}
+\ReaderSymbol{sec:shells}{R}
+  {Ball or truncation radius}{Positive real}
+  {Radius of a centered ball at $C=1$, a proposed cutoff radius for $C>1$, or the truncation radius in Corollary~\ref{cor:shell-count}.}
+  {}
+  {eq:shell-ball}
+\ReaderSymbol{sec:shells}{B_1}
+  {Unit-ratio overlap}{Function of $\lambda$}
+  {Limiting sample overlap at $C=1$, attained by a constant density on a unique centered ball.}
+  {}
+  {eq:shell-ball}
+\ReaderSymbol{sec:shells}{A}
+  {Ball or Jensen cutoff radius}{Set or positive real}
+  {Expanding ball in the nonconstancy check, or cutoff radius $A>b$ locating a positive point $x_0\in[0,A]$ in Corollary~\ref{cor:shell-count}.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{\delta}
+  {Truncation error tolerance}{Real in $(0,1/2]$}
+  {Prescribed maximum overlap loss allowed when truncating $f$ to finitely many radial intervals.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{\tau}
+  {Explicit threshold lower bound}{Positive real}
+  {Explicit positive lower bound $0<\tau\le t$ constructed from the unit-ball test density $q_0$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{b}
+  {Noise tail radius}{Positive real}
+  {Radius that a vector of density $G$ exceeds in norm with probability at most $\tau/2$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{Z}
+  {Standard normal vector}{Random vector in $\R^d$}
+  {Vector distributed as $N(0,I_d)$ used to bound the outer mass tail of $f$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{I_d}
+  {Identity covariance matrix}{$d\times d$ matrix}
+  {Covariance matrix of the standard Gaussian vector $Z\sim N(0,I_d)$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{T}
+  {Tail mass upper bound}{Function of $R$}
+  {Subgaussian upper bound $T(R)=(2^{1+d/2}/\tau)\exp(-(R-b)^2/4)$ on $\int_{\|u\|\ge R}f(u)\,du$.}
+  {}
+  {eq:shell-tail}
+\ReaderSymbol{sec:shells}{q_0}
+  {Unit-ball test density}{Feasible density}
+  {Feasible density $\mathbf{1}_{\{\|u\|<1\}}/(v_d+1/\lambda)$ giving an explicit positive lower bound $H_0=H(q_0)$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{H_0}
+  {Unit-ball overlap}{Positive real}
+  {Overlap $H(q_0)>0$ of the unit-ball test density.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{R_0}
+  {First Gaussian tail radius}{Positive real}
+  {Radius with $\Pr(\|Z\|>R_0)\le H_0/2$, giving the explicit height lower bound $h_*$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{h_*}
+  {Explicit height lower bound}{Positive real}
+  {Lower bound $h_*=H_0/(2v_dR_0^d)\le h$ on the optimal density height.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{R_1}
+  {Second Gaussian tail radius}{Positive real}
+  {Radius with $\Pr(\|Z\|>R_1)\le h_*/(2\lambda)$, confining positive volume of $D$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{W}
+  {Shifted entire marginal value}{Entire function}
+  {Function $W(\zeta)=w(\zeta v)-t$ whose real zeros mark shell boundaries.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{x_0}
+  {Jensen base point}{Real in $[0,A]$}
+  {Point where $W(x_0)\ge\gamma>0$, used as the center for Jensen's formula.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{\gamma}
+  {Base-point lower bound}{Positive real}
+  {Lower bound $\tau/(2\lambda v_dA^d)$ on $W(x_0)$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{\rho}
+  {Jensen circle radius}{Real in $(2R,3R)$}
+  {Radius of the circle about $x_0$ avoiding zeros of $W$.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{N_R}
+  {Real zero count}{Nonnegative integer}
+  {Number of real zeros of $W$ in $[0,R]$, counting multiplicity.}
+  {}
+  {cor:shell-count}
+\ReaderSymbol{sec:shells}{a}
+  {Interior zero of shifted marginal value}{Complex number}
+  {Zero of $W$ inside the disk $|a-x_0|<\rho$ in Jensen's formula.}
+  {}
+  {cor:shell-count}
+
+% ----------------------------------------------------------------------
+% Section 6: The price of observing a sample (sec:premium)
+% ----------------------------------------------------------------------
+\ReaderUse{sec:premium}{sec:intro}{C}
+\ReaderUse{sec:premium}{sec:intro}{\lambda}
+\ReaderUse{sec:premium}{sec:intro}{d}
+\ReaderUse{sec:premium}{sec:intro}{B_C}
+\ReaderUse{sec:premium}{sec:intro}{B_\infty}
+\ReaderUse{sec:premium}{sec:intro}{H}
+\ReaderUse{sec:premium}{sec:intro}{f}
+\ReaderUse{sec:premium}{sec:intro}{h}
+\ReaderUse{sec:premium}{sec:intro}{G}
+\ReaderUse{sec:premium}{sec:intro}{\varphi}
+\ReaderUse{sec:premium}{sec:intro}{I}
+\ReaderUse{sec:premium}{sec:intro}{F}
+\ReaderUse{sec:premium}{sec:intro}{\lambda_C}
+\ReaderUse{sec:premium}{sec:intro}{\lambda_\infty}
+\ReaderUse{sec:premium}{sec:intro}{\alpha}
+\ReaderUse{sec:premium}{sec:known}{v_d}
+\ReaderUse{sec:premium}{sec:shells}{t}
+\ReaderUse{sec:premium}{sec:shells}{w}
+
+\ReaderSymbol{sec:premium}{\lambda'}
+  {Perturbed budget scale}{Positive real}
+  {Second value of $\lambda$. It is at least $\lambda$ in the continuity bound, and on either side of $\lambda$ in the derivative.}
+  {}
+  {eq:budget-cont}
+\ReaderSymbol{sec:premium}{h'}
+  {Perturbed optimal height}{Positive real}
+  {Height of the optimal local density at budget scale $\lambda'$.}
+  {}
+  {sec:premium}
+\ReaderSymbol{sec:premium}{\delta}
+  {Reciprocal budget step}{Real}
+  {Difference $1/\lambda-1/\lambda'$ used to differentiate $B_C(\lambda)$.}
+  {}
+  {sec:premium}
+\ReaderSymbol{sec:premium}{q}
+  {Perturbed optimizer}{Feasible density}
+  {Optimal local density at $\lambda'$ used in the upper derivative bound.}
+  {}
+  {sec:premium}
+\ReaderSymbol{sec:premium}{C_1}
+  {Smaller sample ratio}{Real ($\ge1$)}
+  {Smaller sample-to-output ratio in the strict monotonicity comparison $C_2>C_1\ge1$.}
+  {}
+  {sec:premium}
+\ReaderSymbol{sec:premium}{C_2}
+  {Larger sample ratio}{Real ($>C_1$)}
+  {Larger sample-to-output ratio in the strict monotonicity comparison.}
+  {}
+  {sec:premium}
+\ReaderSymbol{sec:premium}{c}
+  {Lower loss constant}{Positive constant}
+  {Positive constant depending on $d,\lambda$ in the lower bound $c/C\le e$.}
+  {}
+  {eq:loss}
+\ReaderSymbol{sec:premium}{K}
+  {Upper loss constant}{Positive constant}
+  {Positive constant depending on $d,\lambda$ in the upper bound $e\le K/C$.}
+  {}
+  {eq:loss}
+\ReaderSymbol{sec:premium}{F'}
+  {Derivative of clipped overlap}{Function}
+  {Derivative $F'(h_0)=v_dr^d$ of the clipped-Gaussian overlap $F$.}
+  {}
+  {sec:premium}
+\ReaderSymbol{sec:premium}{A}
+  {Premium upper constant}{Positive constant}
+  {Fixed constant in $\lambda=\lambda_\infty\exp(A/C)$ yielding $B_C(\lambda)\ge1-\alpha$ for large $C$.}
+  {}
+  {sec:premium}
+\ReaderSymbol{sec:premium}{h_0}
+  {Known-law optimal height}{Positive real}
+  {Clipping height $\lambda(1-B_\infty(\lambda))$ of the known-law optimizer $T=\min(\varphi,h_0)$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium}{r}
+  {Corner radius}{Positive real}
+  {Radius where $\varphi$ crosses the clipping height $h_0$, forming the corner of $T$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium}{K_0}
+  {Second-derivative TV bound}{Positive constant}
+  {Upper bound $\mathbb E|Z^2-1|+2rh_0v_{d-1}r^{d-1}$ on the transverse-integrated total variation of $T''$.}
+  {}
+  {sec:premium-corner}
+
+\ReaderSymbol{sec:premium-corner}{T}
+  {Clipped normal target}{Density on $\R^d$}
+  {Known-law optimal density $T=\min(\varphi,h_0)$ with integral $B_\infty(\lambda)=F(h_0)$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{e}
+  {Sampling overlap loss}{Nonnegative real}
+  {Overlap deficit $B_\infty(\lambda)-B_C(\lambda)$ caused by observing a sample instead of knowing $p$.}
+  {}
+  {eq:loss}
+\ReaderSymbol{sec:premium-corner}{q}
+  {Smoothed optimizer}{Density on $\R^d$}
+  {Convolved optimal density $G*f$ at ratio $C$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{u}
+  {Height deficit}{Nonnegative function}
+  {Gap $u=h-q=G*(h-f)$ below the cap $h$, satisfying the log-convexity translate bound.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{z}
+  {Spatial point}{Vector in $\R^d$}
+  {Point along a ray $(r+t)v$ near the clipping corner.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{v}
+  {Unit direction}{Unit vector in $\R^d$}
+  {Direction of the shifts $\pm sv$ and lines parallel to $v$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{s}
+  {Corner shift scale}{Positive real}
+  {Shift length $\delta/\sqrt{C}$ matching the smoothing width of $G$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{\delta}
+  {Small shift constant}{Positive constant}
+  {Fixed small constant in $s=\delta/\sqrt{C}$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{t}
+  {Radial offset}{Real}
+  {Offset from the corner radius $r$ in $z=(r+t)v$, or shift magnitude in the centered second difference.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{c_1}
+  {Corner integral constant}{Positive constant}
+  {Positive constant in the lower bound $c_1s^2-O(e)\le O(\sqrt{e(s^2+e)})$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{Z}
+  {Standard normal scalar}{Random variable}
+  {One-dimensional standard normal variable in $\mathbb E|Z^2-1|$.}
+  {}
+  {sec:premium-corner}
+\ReaderSymbol{sec:premium-corner}{v_{d-1}}
+  {Projected unit ball volume}{Positive constant}
+  {Volume of the $(d-1)$-dimensional unit ball (with $v_0=1$) bounding the ball's transverse projection.}
+  {}
+  {sec:premium-corner}
+\ReaderAlias{sec:premium-corner}{v_{d-1}}{v_0}
+
+% ----------------------------------------------------------------------
+% Section 7: Finite bounds for the limiting overlap (sec:radial)
+% ----------------------------------------------------------------------
+\ReaderUse{sec:radial}{sec:intro}{C}
+\ReaderUse{sec:radial}{sec:intro}{\lambda}
+\ReaderUse{sec:radial}{sec:intro}{d}
+\ReaderUse{sec:radial}{sec:intro}{B_C}
+\ReaderUse{sec:radial}{sec:intro}{\varphi}
+\ReaderUse{sec:radial}{sec:intro}{G}
+\ReaderUse{sec:radial}{sec:intro}{\R^d}
+\ReaderUse{sec:radial}{sec:shells}{B_1}
+
+\ReaderSymbol{sec:radial}{\eta}
+  {Approximation TV tolerance}{Positive real}
+  {Target total variation error in finite Gaussian-mixture approximations.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{Z}
+  {Target normal vector}{Random vector in $\R^d$}
+  {Vector with standard normal density $\varphi$, independent of $W$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{W}
+  {Smoothing noise vector}{Random vector in $\R^d$}
+  {Centered Gaussian vector with density $G$ (covariance $I/C$), independent of $Z$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{R}
+  {Output truncation radius}{Positive real}
+  {Outer radius of the discretized output interval $[0,R]$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{T}
+  {Noise truncation margin}{Positive real}
+  {Margin added to $R$ to form the input cutoff $S=R+T$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{S}
+  {Input truncation radius}{Positive real}
+  {Outer radius $S=R+T$ of the discretized input interval $[0,S]$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{j}
+  {Input shell index}{Index}
+  {Index of the radial input interval $I_j$ in the partition of $[0,S]$.}
+  {}
+  {sec:radial}
+\ReaderAlias{sec:radial}{j}{\ell}
+\ReaderSymbol{sec:radial}{i}
+  {Output shell index}{Index}
+  {Index of the radial output interval $O_i$ in the partition of $[0,R]$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{I_j}
+  {Input radial interval}{Interval in $[0,S]$}
+  {The $j$-th cell of the partition of $[0,S]$, of length at most $\delta$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{\delta}
+  {Input mesh width}{Positive real}
+  {Maximum length of the input radial intervals $I_j$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{O_i}
+  {Output radial interval}{Interval in $[0,R]$}
+  {The $i$-th cell of the partition of $[0,R]$, of length at most $\Delta$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{\Delta}
+  {Output mesh width}{Positive real}
+  {Maximum length of the output radial intervals $O_i$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{u_j}
+  {Input shell midpoint}{Nonnegative real}
+  {Midpoint radius of the $j$-th input interval $I_j$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{u}
+  {Input point}{Vector in $\R^d$}
+  {Point in the spherical shell $\{u\in\R^d:\|u\|\in I_j\}$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{V_j}
+  {Input shell volume}{Positive real}
+  {Euclidean volume of the $j$-th spherical shell $\{u\in\R^d:\|u\|\in I_j\}$.}
+  {}
+  {sec:radial}
+\ReaderAlias{sec:radial}{V_j}{V_\ell}
+\ReaderSymbol{sec:radial}{e}
+  {Unit reference vector}{Unit vector in $\R^d$}
+  {Arbitrary unit vector used to tabulate the rotationally symmetric transition matrix $A_{ij}$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{p_i}
+  {Output shell target mass}{Real in $(0,1)$}
+  {Probability $\Pr(\|Z\|\in O_i)$ that the standard normal falls in output shell $O_i$.}
+  {}
+  {sec:radial}
+\ReaderSymbol{sec:radial}{A_{ij}}
+  {Gaussian shell transition}{Real in $[0,1]$}
+  {Probability $\Pr(\|u_je+W\|\in O_i)$ that an input at radius $u_j$ lands in output shell $O_i$.}
+  {}
+  {sec:radial}
+\ReaderAlias{sec:radial}{A_{ij}}{A}
+\ReaderAlias{sec:radial}{A_{ij}}{A_{i\ell}}
+\ReaderSymbol{sec:radial}{E}
+  {Midpoint discretization error}{Nonnegative real}
+  {TV bound $\sqrt{C}\,\delta/4$ from moving input points to their interval midpoints.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{D}
+  {Output-shell ratio bound}{Nonnegative real}
+  {Log-ratio variation bound $\Delta[(C-1)R+CS]$ across each output shell $O_i$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{Q}
+  {Radial truncation tail}{Nonnegative real}
+  {Combined tail probability $\Pr(\|Z\|>R)+\Pr(\|W\|>T)$ lost outside $[0,R]$ and $[0,S]$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{m_j}
+  {Primal shell mass}{Nonnegative real}
+  {Mass placed on input shell $I_j$ in the finite linear program, bounded by $hV_j$.}
+  {}
+  {prop:radial-certificate}
+\ReaderAlias{sec:radial}{m_j}{m}
+\ReaderSymbol{sec:radial}{h}
+  {Primal height cap}{Nonnegative real}
+  {Discrete height variable satisfying $m_j\le hV_j$ and $\sum_j m_j+h/\lambda\le1$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{w_i}
+  {Dual shell weight}{Real in $[0,1]$}
+  {Dual variable on output shell $O_i$ bounding $\min\{p_i,(Am)_i\}$.}
+  {}
+  {prop:radial-certificate}
+\ReaderAlias{sec:radial}{w_i}{w}
+\ReaderSymbol{sec:radial}{t}
+  {Dual budget multiplier}{Nonnegative real}
+  {Dual variable enforcing the height-budget constraint $\sum_j V_j(\sum_i w_i A_{ij}-t)_+\le t/\lambda$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{P}
+  {Primal certificate score}{Real in $[0,1]$}
+  {Discrete overlap $\sum_i\min\{p_i,(Am)_i\}$ yielding the lower bound $e^{-D}P-E\le B_C(\lambda)$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{U}
+  {Dual certificate bound}{Nonnegative real}
+  {Dual objective $\sum_i(1-w_i)p_i+t$ yielding the upper bound $B_C(\lambda)\le U+E+Q$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{b}
+  {Midpoint radial shift}{Nonnegative real}
+  {Displacement $b\le\delta/2$ along a ray to the midpoint of an input interval.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{q}
+  {Midpoint smoothed density}{Density on $\R^d$}
+  {Radial output density obtained by convolving the midpoint-radius law with $G$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{r}
+  {Output radius}{Nonnegative real}
+  {Radius in the log-ratio derivative $\frac{d}{dr}\log(q(re)/\varphi(re))$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{X}
+  {Normalized midpoint input}{Random vector in $\R^d$}
+  {Random input vector supported on the midpoint radii $\|X\|\le S$, independent of $W$.}
+  {}
+  {prop:radial-certificate}
+\ReaderSymbol{sec:radial}{B_{\rm ball}}
+  {Best single-ball overlap}{Real in $[0,1]$}
+  {Maximum limiting overlap achievable by a constant density on a single ball.}
+  {}
+  {eq:radial-balls}
+\ReaderSymbol{sec:radial}{h_j}
+  {Prefix-ball height}{Positive real}
+  {Maximum feasible height $(1/\lambda+\sum_{\ell\le j}V_\ell)^{-1}$ for the first $j$ input shells.}
+  {}
+  {eq:radial-balls}
+\ReaderSymbol{sec:radial}{P_j}
+  {Prefix-ball score}{Real in $[0,1]$}
+  {Discrete overlap score achieved by the $j$-th prefix ball on the fixed grid.}
+  {}
+  {eq:radial-balls}

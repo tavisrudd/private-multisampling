@@ -1,4 +1,4 @@
-\section{One ball or infinitely many shells}\label{sec:shells}
+\section{One ball or infinitely many shells}\label{sec:shells}\ReaderPartOf{thm:shells}
 
 We prove Theorem~\ref{thm:shells}. Consider placing a little more
 mass at $u$ before convolution. It helps only when the observation
@@ -42,7 +42,7 @@ to obtain a feasible function. Concavity and this rescaling give
 \begin{equation}\label{eq:shell-linear}
  H(q)-H(f)\le\int wq-t
  \le t\left(\int q+\frac{\|q\|_\infty}{\lambda}-1\right).
-\end{equation}
+\end{equation}\ReaderPlate{3}
 
 The function $w$ cannot be constant. Otherwise $f$ would maximize
 mass, yet $\mathbf{1}_A/(|A|+1/\lambda)$ on expanding balls $A$
@@ -107,7 +107,7 @@ can be unbounded. The zeros of $w(rv)-t$ are finite in every
 compact interval, including intervals containing zero. Merging
 adjacent pieces separated only by isolated equality radii leaves
 infinitely many bounded shells, possibly with a central ball.
-Their widths tend to zero by finite volume.
+Their widths tend to zero by finite volume.\proves{thm:shells}\uses{thm:profile}
 
 \subsection{How much of the support suffices?}
 
@@ -125,7 +125,7 @@ Fix $d,C,\lambda$. For $0<\delta\le1/2$, truncating $f$ to
 $O_{d,C,\lambda}(1+\log(1/\delta))$ radial intervals gives
 a feasible density with overlap at least $B_C(\lambda)-\delta$.
 Count a central ball as one interval.
-\end{corollary}
+\end{corollary}\ReaderCites{zhang,dytso}\uses{thm:shells,eq:shell-linear,eq:shell-height}
 
 \begin{proof}
 We first bound the mass lost at radius $R$. Take $0<\tau\le t$

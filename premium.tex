@@ -1,4 +1,4 @@
-\section{The price of observing a sample}\label{sec:premium}
+\section{The price of observing a sample}\label{sec:premium}\ReaderPartOf{thm:premium}
 
 \subsection{Marginal value of privacy budget}
 Use $h,t,w$ from Section~\ref{sec:shells}. At fixed finite $C$,
@@ -46,7 +46,7 @@ $\lambda_C$ and use monotonicity in the budget. Letting the two
 values approach $\lambda_C$ gives the budget formula in
 Theorem~\ref{thm:premium}.
 
-\subsection{Smoothing a corner}
+\subsection{Smoothing a corner}\ReaderScope{sec:premium-corner}{Smoothing a corner}
 To quantify the loss, fix $\lambda$ and write
 \[
  h_0=\lambda(1-B_\infty(\lambda)),\quad
@@ -56,7 +56,7 @@ Theorem~\ref{thm:known} gives $\int T=B_\infty(\lambda)=F(h_0)$.
 Let $r>0$ be the radius at which $\varphi=h_0$. We show
 \begin{equation}\label{eq:loss}
  c/C\le e\le K/C
-\end{equation}
+\end{equation}\ReaderPlate{5}
 with positive constants depending only on $d,\lambda$.
 
 Let $q=G*f$ for the optimizer at $C$. Its height is at most $h$
@@ -114,7 +114,7 @@ line expresses the centered second difference at shifts $\pm tv$
 as convolution of that measure with $(t-|\cdot|)_+$ for $t\ge0$.
 Its $L^1$ norm is at most $K_0t^2$. Averaging over shifts of law
 $G$ and using symmetry gives $\|G*T-T\|_1\le K_0d/(2C)$.
-This proves \eqref{eq:loss}.
+This proves \eqref{eq:loss}.\ReaderScopeEnd
 
 \subsection{From loss to budget}
 At $\lambda_\infty$, \eqref{eq:loss} and \eqref{eq:budget-cont}
@@ -126,4 +126,4 @@ has a positive finite derivative in $\log\lambda$ there.
 Indeed $F'(h_0)=v_dr^d$ and $\lambda=h_0/(1-F(h_0))$.
 Thus $\lambda=\lambda_\infty\exp(A/C)$ for a sufficiently large
 fixed $A$ gives $B_C(\lambda)\ge1-\alpha$ for all large $C$.
-This proves Theorem~\ref{thm:premium}.
+This proves Theorem~\ref{thm:premium}.\proves{thm:premium}\uses{thm:profile,thm:shells,thm:known,eq:shell-linear,eq:shell-height,eq:budget-cont,eq:loss}

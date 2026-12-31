@@ -12,6 +12,7 @@
 \DeclareMathOperator{\ov}{ov}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Bknown}{B_{\rm law}}
+\input{reader-annotations}
 \title{Private Simulation of Product Laws from a Known Law or an Observed Sample}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -34,7 +35,7 @@ knowing the law decreases strictly with $C$ and is of order
 $1/C$ as $C$ grows after the proportional limit.
 \end{abstract}
 
-\section{What does the simulator know?}
+\section{What does the simulator know?}\label{sec:intro}\ReaderCites{axelrod,asoodeh,vuursteen,acharya,cheu,johnson,takeuchi,xie,yagli,zhang,dytso}
 A simulator must release $N$ letters whose joint law approximates
 $N$ independent draws from a distribution $p$ on $k=d+1\ge2$
 letters. In one experiment it receives $p$ itself. In the other
@@ -92,7 +93,7 @@ If $n/N\to C$ with $1\le C<\infty$, then
  \qquad H(f)=\int_{\R^d}\min\{\varphi,G*f\}.
 \]
 The integrals use Lebesgue measure and the bound uses essential supremum.
-\end{theorem}
+\end{theorem}\ReaderPlate{2}
 
 The simulator spends part of its probability on a common distribution
 available under every input. This leaves a local component of mass
@@ -102,13 +103,13 @@ mass. The observation error then smooths the local component by $G$.
 The order matters. Only the smoothed component is compared with the
 target, while the unsmoothed height has to be paid for.
 
-\begin{theorem}\label{thm:shells}
+\begin{theorem}\label{thm:shells}\uses{thm:profile}
 The maximizer in Theorem~\ref{thm:profile} is unique up to null sets.
 It is constant and positive on a radial set of finite volume and
 zero elsewhere. At $C=1$ this set is a ball. For every $C>1$ it
 has infinitely many bounded spherical shells, possibly also a central
 ball. Their boundary radii have no finite accumulation point.
-\end{theorem}
+\end{theorem}\ReaderPlate{4}\ReaderInteractive{shells}
 
 These shells describe local noise before convolution. A finite sampler
 can approximate the limiting value without locating infinitely many
@@ -127,9 +128,9 @@ For fixed $0<\alpha<1$,
  =\frac d2\log N+\log(V\lambda_\infty)+o(1),\qquad
  \lambda_\infty=F^{-1}(1-\alpha)/\alpha .
 \]
-\end{theorem}
+\end{theorem}\ReaderCites{asoodeh}\uses{lem:band,lem:fisher,lem:cap-average,eq:radial-limit}
 
-\begin{theorem}\label{thm:premium}
+\begin{theorem}\label{thm:premium}\uses{thm:profile,thm:known}
 For fixed $0<\alpha<1$ and $n/N\to C\in[1,\infty)$ there is a unique
 $\lambda_C>0$ with $B_C(\lambda_C)=1-\alpha$, and
 \[
@@ -139,7 +140,7 @@ $\lambda_C>0$ with $B_C(\lambda_C)=1-\alpha$, and
 The premium $\log(\lambda_C/\lambda_\infty)$ is strictly decreasing
 and positive. It is $\Theta(1/C)$ as $C\to\infty$ with the proportional
 limit taken first.
-\end{theorem}
+\end{theorem}\ReaderPlate{6}
 
 \subsection{The cost of observing a sample}
 Any private sample kernel yields a private known-law

@@ -91,7 +91,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Private Simulation of Product Laws from a Known Law or an Observed Sample*, December 2026.
+Tavis Rudd, *Private Simulation of Product Laws from a Known Law or an Observed Sample*, December 2026, DOI [10.5281/zenodo.25167005](https://doi.org/10.5281/zenodo.25167005).
 
 ## License
 

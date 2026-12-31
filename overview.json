@@ -1,0 +1,44 @@
+{
+  "context": "A simulator releases \\(N\\) letters that should look like independent draws from a distribution \\(p\\). Privacy requires that any two inputs give every event probabilities within a factor \\(e^\\epsilon\\), and \\(\\epsilon\\) is the budget. For an alphabet of \\(d+1\\) letters and a fixed error, [Asoodeh](source:asoodeh) showed that a simulator that knows \\(p\\) needs the budget \\(\\tfrac d2\\log N\\) up to a bounded term. This paper finds the limit of that term. It also finds it for a simulator that sees only \\(n\\) draws from \\(p\\), when \\(n/N\\) tends to a finite \\(C\\ge1\\). Privacy then [limits the height of the release](term:cap-before-smoothing) before the error of the sample blurs it.",
+  "results": [
+    ["thm:shells", "The best local density is constant on one ball at \\(C=1\\), and on infinitely many separate shells, possibly with a ball at the centre, for every finite \\(C>1\\)."],
+    ["thm:profile", "The largest possible overlap with the target in the limit, as a maximum over one density with a cost for its mass and height."],
+    ["thm:premium", "The extra budget for seeing a sample is positive, falls as \\(C\\) grows, and is of order \\(1/C\\) for large \\(C\\)."]
+  ],
+  "guides": [{"pdf": "visual_proof/simulation.pdf", "text": "Visual guide"}],
+  "matters": [
+    "The leading term \\(\\tfrac d2\\log N\\) is the same for a known law and for a sample. What the sample costs shows only in the bounded term, so an estimate up to a constant cannot see it.",
+    "For a known law the limit is explicit. It combines the [Fisher volume](term:fisher-volume) of the set of distributions with [the height at which a normal density must be clipped](result:thm:known) to keep mass \\(1-\\alpha\\), where \\(\\alpha\\) is the allowed error. The normalized maximum likelihood sampler, which reaches the leading term, stays above this optimum by a positive constant.",
+    "A shape with infinitely many shells is still usable. A number of shells of order [\\(1+\\log(1/\\delta)\\)](result:cor:shell-count) is enough to come within \\(\\delta\\) of the best overlap."
+  ],
+  "figure": {
+    "title": "Why does one ball break into shells?",
+    "text": "With two letters the local density lives on a line. The curve \\(w(u)\\) is the chance that the error of the sample carries mass from \\(u\\) to a point where the release falls short of the target. Mass is worth placing where \\(w\\) exceeds the threshold \\(t\\). Keep \\(C=3\\) and press “Best ball”. Outside this ball \\(w\\) rises above \\(t\\), so no ball is the best shape. Add a shell and compare the overlap."
+  },
+  "terms": {
+    "fisher-volume": {
+      "title": "Fisher volume",
+      "text": "Send a probability vector \\(p\\) on \\(k=d+1\\) letters to the point \\(2\\sqrt p\\) of the sphere of radius two. In these coordinates the fluctuations of \\(N\\) draws have the same size, of order \\(N^{-1/2}\\), in every direction and at every interior \\(p\\). The points with nonnegative coordinates have surface area \\(V=\\pi^{k/2}/\\Gamma(k/2)\\), and this is the Fisher volume ([Lemma 3.1](result:lem:fisher)).",
+      "pictures": [],
+      "more": {"text": "Regret and Fisher volume, by Takeuchi and Barron", "url": "https://arxiv.org/abs/2406.17929v2"}
+    },
+    "cap-before-smoothing": {
+      "title": "Height limit before smoothing",
+      "text": "Privacy leaves a common part, of some mass \\(x\\), in the output for every input. The rest can concentrate near the observed sample. In local coordinates its density \\(f\\) is at most \\(\\lambda x\\), where \\(\\lambda\\) is the limit of \\(e^\\epsilon/(VN^{d/2})\\). The error of the sample then replaces \\(f\\) by its convolution \\(G*f\\) with a Gaussian density \\(G\\). The height limit applies to \\(f\\), and only \\(G*f\\) is compared with the target ([Theorem 1.1](result:thm:profile)).",
+      "pictures": [],
+      "more": {"text": "Convolution on Wikipedia", "url": "https://en.wikipedia.org/wiki/Convolution"}
+    }
+  },
+  "sources": {
+    "asoodeh": {
+      "url": "https://arxiv.org/abs/2612.00407v1",
+      "title": "The Role of Dependence in Locally Private Multi-Sampling",
+      "citation": "S. Asoodeh, arXiv:2612.00407v1 (2026)",
+      "text": "Sets up both experiments and finds the budget for a known law up to a bounded term. The sampler that attains it uses normalized maximum likelihood."
+    }
+  },
+  "related": [
+    {"paper": "ordered-reconstruction", "relation": "With no budget the output cannot depend on the input. That paper finds the one distribution that best approximates a whole ordered family."},
+    {"paper": "radial-moment-inversion", "relation": "Gaussian noise blurs radial data there too, and the question is what can still be recovered."}
+  ]
+}

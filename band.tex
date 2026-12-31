@@ -1,4 +1,4 @@
-\section{A common lower and upper bound}
+\section{A common lower and upper bound}\label{sec:band}
 
 We work with empirical proportions throughout. Let $P_p^N(y)$
 be the multinomial probability of output proportions $y$. In the
@@ -20,7 +20,7 @@ with a prescribed probability law $P$ is
 \[
  \min\{1-x+\ov(P,g),\ov(P,ag)\}.
 \]
-\end{lemma}
+\end{lemma}\ReaderPlate{1}\ReaderInteractive{band}\ReaderCites{asoodeh}
 
 \begin{proof}
 We recall the band projection of Asoodeh
@@ -44,7 +44,7 @@ input is a sample, one choice of row for each $q$ must serve
 every $p$ capable of producing it. This constraint is the source
 of the convolution in Theorem~\ref{thm:profile}.
 
-\subsection{Three binary outputs}
+\subsection{Three binary outputs}\ReaderScope{sec:band-three}{Three binary outputs}
 
 For known $p$ the finite binary program of Asoodeh
 \cite[Appendix C.1]{asoodeh} already shows a change of active
@@ -80,4 +80,4 @@ probability is at least $1/4$. Adding one middle count gives
 cost at most $2u+v-5/9$ by the singleton bound. Both costs are at
 most $R$, since $u-2v\le1/(4a)$ and $u-v\le5/(9a)$.
 The full event has no positive excess. Thus the two cap constraints
-exchange roles exactly where their lower bounds cross.
+exchange roles exactly where their lower bounds cross.\ReaderScopeEnd

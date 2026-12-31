@@ -94,7 +94,7 @@ Outside $\rho(y,p)\le r/\sqrt N$ charge the overlap to $P_p^N$.
 Equation~\eqref{eq:radial-limit} gives the tail probability up to
 $o(1)$, since the excluded strip has probability $O(b)$.
 Inside, charge to $M$. For each fixed $y$ the possible $p$ lie
-in the ball of Lemma~\ref{lem:fisher}. Sum over $y$.
+in the ball of Lemma~\ref{lem:fisher}. Sum over $y$.\uses{lem:fisher,eq:radial-limit}
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:known}]
@@ -112,7 +112,7 @@ Here $F(c)=\inf_{r>0}\{\Pr(\chi_d>r)+cv_dr^d\}$. Indeed the ball
 where $\varphi>c$ selects exactly where to integrate the constant
 instead of the density, with limiting radii allowed.
 
-\paragraph{Protecting the faces.}
+\paragraph{Protecting the faces.}\ReaderScope{sec:known-faces}{Protecting the faces}%
 Fix $0<x<1$. We would like to take $g=xJ_N$. The interior
 approximation for $J_N$ gives no control of rare counts, so we
 first reserve a small part of $x$. In the closed strip
@@ -135,7 +135,7 @@ count laws is $(\sum_i\sqrt{p_iq_i})^N=\cos(\rho(p,q)/2)^N$
 by the multinomial theorem. This tends uniformly to one since
 $Nh^2\to0$. Cauchy--Schwarz applied to the difference of square
 roots times their sum bounds TV by the square root of one minus
-squared affinity. Thus the cap permits overlap $1-o(1)$ there.
+squared affinity. Thus the cap permits overlap $1-o(1)$ there.\ReaderScopeEnd
 
 \paragraph{Filling the interior.}
 For interior $p$ every count exceeds $\sqrt N/2$ with probability

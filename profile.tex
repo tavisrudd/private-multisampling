@@ -1,4 +1,4 @@
-\section{Learning the law from one block}\label{sec:profile}
+\section{Learning the law from one block}\label{sec:profile}\ReaderPartOf{thm:profile}\ReaderCites{ouimet}
 We prove Theorem~\ref{thm:profile}. The main difficulty in the upper
 bound is that the kernel can vary arbitrarily from one input count
 to the next. Under the Fisher prior we can condition on these
@@ -172,7 +172,7 @@ cutoff Gaussian, uniformly on compact $z$ sets by uniform continuity.
 Take the minimum with the local target density and sum by the
 lattice estimate. Exhaust both regions to get the assertion.
 
-\subsection{Inputs close to a face}
+\subsection{Inputs close to a face}\ReaderScope{sec:profile-face}{Inputs close to a face}
 A small reserve in the common floor lets us use a different rule
 where the local normal approximation fails. Fix $0<\eta<1/2$ and
 take $M=\lfloor(1-\eta)N\rfloor$. Eventually $M/n$ stays away
@@ -225,4 +225,4 @@ weight leaves a margin of $b/2$ before $3b$, so the chance of
 leaving the boundary region vanishes uniformly. Its overlap is
 at least $m(1-O_k(\sqrt\eta)-o(1))$, and $H(f)\le m$.
 Concavity of overlap gives the claim by taking $N\to\infty$ and
-then $\eta\downarrow0$. This proves Theorem~\ref{thm:profile}.
+then $\eta\downarrow0$. This proves Theorem~\ref{thm:profile}.\ReaderScopeEnd\proves{thm:profile}\uses{lem:band,lem:fisher,eq:predictive-count}
